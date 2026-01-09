@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+models/*.pth
+uploads/
+tests/test_images/
+venv/
+.env
