@@ -107,8 +107,8 @@ async def predict_single(file: UploadFile = File(...)):
         image_array = load_image(file_bytes, file.filename)
         image_tensor = preprocess_image(image_array)
         
-        # Make prediction
-        result = predict(model, image_tensor)
+        # Make prediction with heatmap
+        result = predict(model, image_tensor, original_image=image_array)
         
         # Add metadata
         result['filename'] = file.filename
@@ -149,6 +149,7 @@ async def predict_batch_endpoint(files: List[UploadFile] = File(...)):
     try:
         results = []
         image_tensors = []
+        original_images = []
         filenames = []
         
         # Process all images
@@ -171,6 +172,7 @@ async def predict_batch_endpoint(files: List[UploadFile] = File(...)):
                 image_array = load_image(file_bytes, file.filename)
                 image_tensor = preprocess_image(image_array)
                 
+                original_images.append(image_array)
                 image_tensors.append(image_tensor)
                 filenames.append(file.filename)
                 
@@ -183,7 +185,7 @@ async def predict_batch_endpoint(files: List[UploadFile] = File(...)):
         
         # Make batch predictions
         if image_tensors:
-            predictions = predict_batch(model, image_tensors)
+            predictions = predict_batch(model, image_tensors, original_images=original_images)
             
             for filename, pred_result in zip(filenames, predictions):
                 pred_result['filename'] = filename

@@ -5,6 +5,7 @@ import torch
 import torch.nn.functional as F
 import config
 from pathlib import Path
+from .gradcam import generate_heatmap_image
 
 
 def load_model(model_path=None):
@@ -60,16 +61,18 @@ def load_model(model_path=None):
     return model
 
 
-def predict(model, image_tensor):
+def predict(model, image_tensor, original_image=None, generate_heatmap=True):
     """
     Make prediction on preprocessed image
     
     Args:
         model: Loaded PyTorch model
         image_tensor: Preprocessed image tensor (1, 3, 224, 224)
+        original_image: Original image (numpy array or PIL Image) for heatmap overlay
+        generate_heatmap: Whether to generate Grad-CAM heatmap
         
     Returns:
-        dict: Prediction results
+        dict: Prediction results with optional heatmap
     """
     device = torch.device(config.DEVICE)
     image_tensor = image_tensor.to(device)
@@ -92,19 +95,38 @@ def predict(model, image_tensor):
         }
     }
     
+    # Generate heatmap if requested and original image provided
+    if generate_heatmap and original_image is not None:
+        try:
+            heatmap_base64, overlaid_base64 = generate_heatmap_image(
+                model, 
+                image_tensor, 
+                original_image, 
+                config.MODEL_TYPE,
+                predicted_class
+            )
+            result['heatmap'] = heatmap_base64
+            result['heatmap_overlay'] = overlaid_base64
+        except Exception as e:
+            print(f"Warning: Could not generate heatmap: {e}")
+            result['heatmap'] = None
+            result['heatmap_overlay'] = None
+    
     return result
 
 
-def predict_batch(model, image_tensors):
+def predict_batch(model, image_tensors, original_images=None, generate_heatmap=True):
     """
     Make predictions on batch of images
     
     Args:
         model: Loaded PyTorch model
         image_tensors: List of preprocessed image tensors
+        original_images: List of original images for heatmap overlay
+        generate_heatmap: Whether to generate Grad-CAM heatmaps
         
     Returns:
-        list: List of prediction results
+        list: List of prediction results with optional heatmaps
     """
     device = torch.device(config.DEVICE)
     
@@ -132,6 +154,24 @@ def predict_batch(model, image_tensors):
                 for j in range(config.NUM_CLASSES)
             }
         }
+        
+        # Generate heatmap if requested and original images provided
+        if generate_heatmap and original_images is not None and i < len(original_images):
+            try:
+                heatmap_base64, overlaid_base64 = generate_heatmap_image(
+                    model,
+                    image_tensors[i],
+                    original_images[i],
+                    config.MODEL_TYPE,
+                    pred_class
+                )
+                result['heatmap'] = heatmap_base64
+                result['heatmap_overlay'] = overlaid_base64
+            except Exception as e:
+                print(f"Warning: Could not generate heatmap for image {i}: {e}")
+                result['heatmap'] = None
+                result['heatmap_overlay'] = None
+        
         results.append(result)
     
     return results

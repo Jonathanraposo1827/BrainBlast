@@ -17,8 +17,8 @@ BASE_DIR = Path(__file__).resolve().parent
 # 1. Place model file in models/ directory
 # 2. Update MODEL_PATH with your filename
 # 3. Set MODEL_TYPE to match your architecture
-MODEL_PATH = BASE_DIR / "models" / "efficientnet_best.pth"  # Change filename here
-MODEL_TYPE = "efficientnet"  # Options: densenet, resnext, efficientnet
+MODEL_PATH = BASE_DIR / "models" / "stroke_model.pth"  # Change filename here
+MODEL_TYPE = "densenet"  # Options: densenet, resnext, efficientnet
 
 # ============================================================================
 # UPLOAD CONFIGURATION
