@@ -1,7 +1,53 @@
+# Python cache
 __pycache__/
-*.pyc
-models/*.pth
-uploads/
-tests/test_images/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
 venv/
+env/
+ENV/
+.venv
+
+# Model files (users add their own)
+models/*.pth
+models/*.pt
+models/*.h5
+models/*.onnx
+models/*.pkl
+!models/README.md
+
+# Uploads and temporary files
+uploads/*
+!uploads/.gitkeep
+*.log
+*.tmp
+
+# Testing
+tests/test_images/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Environment variables
 .env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Distribution
+dist/
+build/
+*.egg-info/

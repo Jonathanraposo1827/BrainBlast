@@ -1,23 +1,23 @@
+# Core Framework
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
 python-multipart==0.0.6
-pillow==10.1.0
-opencv-python==4.8.1.78
-numpy==1.24.3
-torch==2.1.0
-torchvision==0.16.0
-pydicom==2.4.3
-pytest==7.4.3
-httpx==0.25.1
-fastapi==0.104.1
-uvicorn[standard]==0.24.0
-python-multipart==0.0.6
-pillow==10.1.0
-opencv-python==4.8.1.78
-numpy==1.24.3
-torch==2.1.0
-torchvision==0.16.0
-pydicom==2.4.3
-pytest==7.4.3
-httpx==0.25.1
+
+# Deep Learning
+torch==2.9.1
+torchvision==0.24.1
 timm==0.9.12
+
+# Image Processing
+pillow==10.1.0
+opencv-python==4.8.1.78
+pydicom==2.4.3
+
+# Data & Utils
+numpy>=1.24.3,<2.0
+pydantic==2.12.5
+
+# Testing (optional)
+pytest==7.4.3
+httpx==0.25.1
+requests==2.31.0
